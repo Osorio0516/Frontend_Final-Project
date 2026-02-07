@@ -33,7 +33,6 @@ function init() {
   // Load Hatsune Miku model
   const loader = new THREE.GLTFLoader();
   loader.load(
-    "models/miku.glb",
     "models/scene.gltf",
     (gltf) => {
       miku = gltf.scene;
