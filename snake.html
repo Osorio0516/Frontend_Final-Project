@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        canvas {
+            display: block;
+            background-color: rgb(0, 113, 19);
+            border: 2px solid #fff;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .modal-content button {
+            padding: 10px 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="myCanvas" width="800" height="600"></canvas>
+
+<div id="gameOverModal" class="modal">
+    <div class="modal-content">
+        <h2>Game Over!</h2>
+        <p id="finalScore">Final Score: 0</p>
+        <button onclick="restartGame()">Try Again</button>
+        <button onclick="location.href='index.html'">Go to Home</button>
+    </div>
+</div>
+
+<script>
+/** @type {HTMLCanvasElement} */
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+const modal = document.getElementById('gameOverModal');
+
+const gridSize = 20;
+const cols = canvas.width / gridSize;
+const rows = canvas.height / gridSize;
+
+let snake;
+let food;
+let dx;
+let dy;
+let score;
+let gameActive;
+let canChangeDirection;
+
+function initGame() {
+    snake = [{ x: 10, y: 10 }];
+    food = generateFood();
+    dx = 1;
+    dy = 0;
+    score = 0;
+    gameActive = true;
+    canChangeDirection = true;
+    modal.classList.remove('show');
+}
+
+function drawSquare(x, y, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x * gridSize, y * gridSize, gridSize, gridSize);
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    snake.forEach(seg => drawSquare(seg.x, seg.y, 'lime'));
+    drawSquare(food.x, food.y, 'red');
+
+    ctx.fillStyle = 'white';
+    ctx.font = '20px Arial';
+    ctx.fillText(`Score: ${score}`, 10, 30);
+}
+
+function update() {
+    if (!gameActive) return;
+
+    canChangeDirection = true; 
+
+    const head = {
+        x: snake[0].x + dx,
+        y: snake[0].y + dy
+    };
+
+    if (
+        head.x < 0 || head.x >= cols ||
+        head.y < 0 || head.y >= rows ||
+        snake.some(s => s.x === head.x && s.y === head.y)
+    ) {
+        gameOver();
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (head.x === food.x && head.y === food.y) {
+        score++;
+        food = generateFood();
+    } else {
+        snake.pop();
+    }
+}
+
+function generateFood() {
+    let pos;
+    do {
+        pos = {
+            x: Math.floor(Math.random() * cols),
+            y: Math.floor(Math.random() * rows)
+        };
+    } while (snake.some(s => s.x === pos.x && s.y === pos.y));
+    return pos;
+}
+
+function gameOver() {
+    gameActive = false;
+    document.getElementById('finalScore').textContent = `Final Score: ${score}`;
+    modal.classList.add('show');
+}
+
+function restartGame() {
+    initGame();
+}
+
+
+canvas.addEventListener('mousemove', (e) => {
+    if (!gameActive || !canChangeDirection) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    const headX = snake[0].x * gridSize + gridSize / 2;
+    const headY = snake[0].y * gridSize + gridSize / 2;
+
+    const deltaX = mouseX - headX;
+    const deltaY = mouseY - headY;
+
+    let newDx = dx;
+    let newDy = dy;
+
+    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        newDx = deltaX > 0 ? 1 : -1;
+        newDy = 0;
+    } else {
+        newDx = 0;
+        newDy = deltaY > 0 ? 1 : -1;
+    }
+
+    
+    if (newDx === -dx && newDy === -dy) return;
+
+    dx = newDx;
+    dy = newDy;
+    canChangeDirection = false; 
+});
+
+
+setInterval(() => {
+    update();
+    draw();
+}, 100);
+
+initGame();
+draw();
+</script>
+
+</body>
+</html>
