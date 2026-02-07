@@ -5,28 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snake Game</title>
     <style>
-        body {
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            background-color: #222;
-            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .difficulty-selector {
+            margin-bottom: 20px;
+        }
+
+        .difficulty-selector button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            background-color: transparent;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .difficulty-selector button:hover {
+            background-color: #00ff00;
+            color: #000;
+        }
+
+        .difficulty-selector button.active {
+            background-color: #00ff00;
+            color: #000;
         }
 
         canvas {
             display: block;
-            background-color: rgb(0, 113, 19);
-            border: 2px solid #fff;
+            background: linear-gradient(to bottom, #004d0d, #008020);
+            border: 4px solid #00ff00;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.7);
+            margin: 0 auto;
+        }
+
+        .info {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.1em;
         }
 
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.9);
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -37,22 +88,61 @@
         }
 
         .modal-content {
-            background-color: white;
-            padding: 40px;
-            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 40px;
+            border-radius: 15px;
             text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 3px solid #00ff00;
+            min-width: 300px;
+        }
+
+        .modal-content h2 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: #e0e0e0;
+            font-size: 1.3em;
+            margin-bottom: 30px;
         }
 
         .modal-content button {
-            padding: 10px 30px;
+            padding: 12px 30px;
             font-size: 16px;
             cursor: pointer;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #00ff00;
+            color: #000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content button:hover {
+            background-color: #00cc00;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.4);
         }
     </style>
 </head>
 <body>
 
-<canvas id="myCanvas" width="800" height="600"></canvas>
+<div class="game-container">
+    <h1>🐍 Snake Game</h1>
+    
+    <div class="difficulty-selector">
+        <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+    </div>
+
+    <canvas id="myCanvas" width="800" height="600"></canvas>
+    <div class="info">Use mouse to control the snake</div>
+</div>
 
 <div id="gameOverModal" class="modal">
     <div class="modal-content">
@@ -73,6 +163,12 @@ const gridSize = 20;
 const cols = canvas.width / gridSize;
 const rows = canvas.height / gridSize;
 
+const difficultySettings = {
+    easy: 150,
+    medium: 100,
+    hard: 50
+};
+
 let snake;
 let food;
 let dx;
@@ -80,6 +176,8 @@ let dy;
 let score;
 let gameActive;
 let canChangeDirection;
+let currentDifficulty = 'easy';
+let gameLoopInterval;
 
 function initGame() {
     snake = [{ x: 10, y: 10 }];
@@ -104,14 +202,14 @@ function draw() {
     drawSquare(food.x, food.y, 'red');
 
     ctx.fillStyle = 'white';
-    ctx.font = '20px Arial';
+    ctx.font = 'bold 20px Arial';
     ctx.fillText(`Score: ${score}`, 10, 30);
 }
 
 function update() {
     if (!gameActive) return;
 
-    canChangeDirection = true; 
+    canChangeDirection = true;
 
     const head = {
         x: snake[0].x + dx,
@@ -156,8 +254,27 @@ function gameOver() {
 
 function restartGame() {
     initGame();
+    startGameLoop();
 }
 
+function startGameLoop() {
+    if (gameLoopInterval) clearInterval(gameLoopInterval);
+    gameLoopInterval = setInterval(() => {
+        update();
+        draw();
+    }, difficultySettings[currentDifficulty]);
+}
+
+document.querySelectorAll('.difficulty-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentDifficulty = e.target.dataset.difficulty;
+        initGame();
+        draw();
+        startGameLoop();
+    });
+});
 
 canvas.addEventListener('mousemove', (e) => {
     if (!gameActive || !canChangeDirection) return;
@@ -183,21 +300,15 @@ canvas.addEventListener('mousemove', (e) => {
         newDy = deltaY > 0 ? 1 : -1;
     }
 
-    
     if (newDx === -dx && newDy === -dy) return;
 
     dx = newDx;
     dy = newDy;
-    canChangeDirection = false; 
+    canChangeDirection = false;
 });
 
-
-setInterval(() => {
-    update();
-    draw();
-}, 100);
-
 initGame();
+startGameLoop();
 draw();
 </script>
 
