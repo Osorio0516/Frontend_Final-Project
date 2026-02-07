@@ -1,0 +1,11 @@
+Model Information:
+* title:	《初音ミク》ＹＹＢタイプ
+* source:	https://sketchfab.com/3d-models/yyb-42e65e775d6646db8ab45c7fc28588a0
+* author:	MMSkecthfab (https://sketchfab.com/MMDSKETCH)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "《初音ミク》ＹＹＢタイプ" (https://sketchfab.com/3d-models/yyb-42e65e775d6646db8ab45c7fc28588a0) by MMSkecthfab (https://sketchfab.com/MMDSKETCH) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
