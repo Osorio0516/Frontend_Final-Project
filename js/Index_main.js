@@ -1,77 +1,55 @@
-let scene, camera, renderer;
-let miku, headBone;
-let mouse = { x: 0, y: 0 };
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/loaders/GLTFLoader.js';
 
-const container = document.getElementById("three-container");
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(
+  60,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
 
-init();
-animate();
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
 
-function init() {
-  scene = new THREE.Scene();
+// Lighting
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 10, 7);
+scene.add(light);
 
-  camera = new THREE.PerspectiveCamera(
-    45,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1000
-  );
-  camera.position.set(0, 1.6, 3);
+// Load Miku Model
+const loader = new GLTFLoader();
+loader.load('./miku_model/scene.gltf', (gltf) => {
+  const miku = gltf.scene;
+  miku.scale.set(1.5, 1.5, 1.5);
+  scene.add(miku);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(window.devicePixelRatio);
-  container.appendChild(renderer.domElement);
+  let targetRotation = 0;
+  let currentRotation = 0;
 
-  // Lights
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  window.addEventListener('mousemove', (e) => {
+    const mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    targetRotation = mouseX * 0.8;
+  });
 
-  const dirLight = new THREE.DirectionalLight(0xffffff, 0.7);
-  dirLight.position.set(5, 10, 7);
-  scene.add(dirLight);
+  function animate() {
+    requestAnimationFrame(animate);
 
-  // Load Hatsune Miku model
-  const loader = new THREE.GLTFLoader();
-  loader.load(
-    "models/scene.gltf",
-    (gltf) => {
-      miku = gltf.scene;
-      miku.scale.set(1.5, 1.5, 1.5);
-      scene.add(miku);
+    currentRotation += (targetRotation - currentRotation) * 0.05;
+    miku.rotation.y = currentRotation;
 
-      // Find head bone
-      miku.traverse((obj) => {
-        if (obj.isBone && /head/i.test(obj.name)) {
-          headBone = obj;
-        }
-      });
-    },
-    undefined,
-    (error) => console.error(error)
-  );
+    renderer.render(scene, camera);
+  }
 
-  window.addEventListener("resize", onResize);
-  window.addEventListener("mousemove", onMouseMove);
-}
+  animate();
+});
 
-function onResize() {
+camera.position.set(0, 1.5, 3);
+
+// Handle resize
+window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
-}
-
-function onMouseMove(event) {
-  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-}
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  if (headBone) {
-    headBone.rotation.y += (mouse.x * 0.5 - headBone.rotation.y) * 0.1;
-    headBone.rotation.x += (mouse.y * 0.3 - headBone.rotation.x) * 0.1;
-  }
-
-  renderer.render(scene, camera);
-}
+});
