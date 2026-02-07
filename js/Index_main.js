@@ -34,6 +34,7 @@ function init() {
   const loader = new THREE.GLTFLoader();
   loader.load(
     "models/miku.glb",
+    "models/scene.gltf",
     (gltf) => {
       miku = gltf.scene;
       miku.scale.set(1.5, 1.5, 1.5);
