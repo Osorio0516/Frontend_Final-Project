@@ -20,7 +20,7 @@ scene.add(light);
 
 // Load Miku Model
 const loader = new GLTFLoader();
-loader.load('./miku_model/scene.gltf', (gltf) => {
+loader.load('models/scene.gltf', (gltf) => {
   const miku = gltf.scene;
   miku.scale.set(1.5, 1.5, 1.5);
   scene.add(miku);
