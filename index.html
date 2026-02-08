@@ -144,10 +144,6 @@
   </div>
 </section>
 
-
-
-
-
     <!-- CONTACT -->
     <section id="contact" class="py-5 text-center">
         <div class="container">
@@ -159,7 +155,66 @@
                 <button class="btn btn-primary btn-lg w-100">Send Message</button>
             </form>
         </div>
+        <br>  
+
+    <button
+        type="button"
+        class="btn btn-outline-info btn-lg"
+        data-bs-toggle="modal"
+        data-bs-target="#rateUsModal">
+        ⭐ Rate Us
+    </button>
     </section>
+
+    <!-- RATE US MODAL -->
+    <div class="modal fade" id="rateUsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light border-0 rounded-4">
+
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-info fw-bold">
+                        Rate Our Website
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body text-center">
+                    <p class="mb-3">How was your experience?</p>
+
+                    <!-- FIXED STAR RATING -->
+                    <div class="star-rating mb-3">
+                        <input type="radio" name="rating" id="star5" value="5">
+                        <label for="star5">★</label>
+
+                        <input type="radio" name="rating" id="star4" value="4">
+                        <label for="star4">★</label>
+
+                        <input type="radio" name="rating" id="star3" value="3">
+                        <label for="star3">★</label>
+
+                        <input type="radio" name="rating" id="star2" value="2">
+                        <label for="star2">★</label>
+
+                        <input type="radio" name="rating" id="star1" value="1">
+                        <label for="star1">★</label>
+                    </div>
+
+                    <textarea
+                        class="form-control bg-black text-light border-secondary"
+                        rows="3"
+                        placeholder="Leave a comment (optional)">
+                    </textarea>
+                </div>
+
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-info w-100">
+                        Submit Rating
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
 
     <footer class="py-4 text-center">
         ©2026 Team Portfolio. All rights reserved.

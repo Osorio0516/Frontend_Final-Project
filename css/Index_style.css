@@ -171,6 +171,32 @@ footer {
   color: var(--neutral-light);
 }
 
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 2.5rem;
+            color: #444;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .star-rating input:checked ~ label {
+            color: #0dcaf0; /* Bootstrap info color */
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #0dcaf0;
+        }
+
 /* Responsive tweaks */
 @media (max-width: 768px) {
   .hero-text {
