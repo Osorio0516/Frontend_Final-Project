@@ -39,7 +39,7 @@ scene.add(hemisphere, point, point2);
 // Load model
 const loader = new GLTFLoader();
 
-loader.load('models/blub_hatsune_miku_statue0000_obj.glb', (glb) => {
+loader.load('js/models/blub_hatsune_miku_statue0000_obj.glb', (glb) => {
     model = glb.scene;
     
     // Center and scale the model
