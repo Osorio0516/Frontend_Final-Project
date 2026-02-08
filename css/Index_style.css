@@ -120,6 +120,28 @@ section {
   box-shadow: 0 0 30px rgba(162, 213, 198, 0.4);
 }
 
+/* Avatar Images */
+.avatar-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--accent-teal);
+  box-shadow: 0 0 15px rgba(162, 213, 198, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(162, 213, 198, 0.7);
+}
+
+/* Center text under avatar */
+.card-body {
+  text-align: center;
+}
+
 /* Contact */
 #contact {
   background: var(--primary-dark); /* solid */
@@ -159,7 +181,6 @@ footer {
     height: 420px;
   }
 }
-
 
 @media (max-width: 768px) {
     .hero-section .row {
