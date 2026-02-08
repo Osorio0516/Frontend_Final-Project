@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2a2a2a;
+            padding: 40px 20px;
+        }
+        
+        .resume {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background-color: #000000;
+            color: #CFFFE2;
+            padding: 50px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            color: #A2D5C6;
+        }
+        
+        .contact-info {
+            background-color: #A2D5C6;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .contact-info span {
+            color: #000000;
+            font-size: 0.95em;
+        }
+        
+        .content {
+            padding: 40px 50px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section h2 {
+            color: #000000;
+            border-bottom: 3px solid #CFFFE2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .job, .education-item, .skill-category {
+            margin-bottom: 25px;
+        }
+        
+        .job h3, .education-item h3 {
+            color: #000000;
+            margin-bottom: 5px;
+        }
+        
+        .job .meta, .education-item .meta {
+            color: #A2D5C6;
+            font-style: italic;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .job ul {
+            margin-left: 20px;
+            color: #000000;
+        }
+        
+        .job li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category h4 {
+            color: #000000;
+            background-color: #CFFFE2;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+        
+        .skill-category li {
+            color: #000000;
+            padding: 5px 0;
+            border-left: 3px solid #A2D5C6;
+            padding-left: 10px;
+            margin-bottom: 5px;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                background-color: white;
+            }
+            .resume {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <div class="header">
+            <h1>Osorio, Carlos Miguel</h1>
+            <p>Junior Web Developer</p>
+        </div>
+        
+        <div class="contact-info">
+            <span>📧 osorio.carlos@email.com</span>
+            <span>📱 (555) 987-6543</span>
+            <span>📍 Talimundok sta Maria Magalang Pampanga</span>
+            <span>💼 linkedin.com/in/osoriocarlos</span>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>PROFESSIONAL SUMMARY</h2>
+                <p>Passionate junior web developer with strong skills in HTML, CSS, JavaScript, and responsive design. Eager to contribute to dynamic web projects and grow within a collaborative team environment.</p>
+            </div>
+            
+            <div class="section">
+                <h2>WORK EXPERIENCE</h2>
+                
+                <div class="job">
+                    <h3>Junior Web Developer</h3>
+                    <div class="meta">Govement of Mabalacat</div>
+                    <ul>
+                        <li>Has experience in creating and maintaining web applications using HTML, CSS, and JavaScript</li>
+                        <li>Worked closely with senior developers to implement responsive design principles</li>
+                        <li>Assisted in debugging and optimizing web pages for performance and accessibility</li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <div class="section">
+                <h2>EDUCATION</h2>
+                
+                <div class="education-item">
+                    <h3>Bachelor of Science in Computer Science</h3>
+                    <div class="meta">University of the NU Clark, Mabalacat</div>
+                    <p>GPA: 1.0/4.0</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>SKILLS</h2>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Programming</h4>
+                        <ul>
+                            <li>JavaScript/TypeScript</li>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>SQL</li>
+                            <li>Kotlin</li>
+                            <li>C#</li>
+                        
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Frameworks</h4>
+                        <ul>
+                            <li>React</li>
+                            <li>Node.js</li>
+                            <li>Spring Boot</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Tools & Technologies</h4>
+                        <ul>
+                            <li>Eclipse</li>
+                            <li>Visual Studio</li>
+                            <li>Visual Code Studio</li>
+                            <li>Git</li>
+                            <li>IntelliJ IDEA</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
