@@ -1,10 +1,13 @@
-import * as THREE from 'three';
+// Import Three.js modules
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/loaders/GLTFLoader.js';
 
 // Three.js Scene Setup
 let scene, camera, renderer, model, mixer;
 let mouse = { x: 0, y: 0 };
+let mouseWorld = new THREE.Vector3();
 let raycaster = new THREE.Raycaster();
-let lookAtTarget = new THREE.Vector3(0, 1, 0);
+let lookAtTarget = new THREE.Vector3();
 
 // Initialize the scene
 function init() {
@@ -22,7 +25,7 @@ function init() {
         0.1,
         1000
     );
-    camera.position.set(0, 1, 3);
+    camera.position.set(0, 1, 5);
     camera.lookAt(0, 1, 0);
     
     // Create renderer
@@ -69,53 +72,49 @@ function init() {
 
 // Load the GLB model
 function loadModel() {
-    const loader = new THREE.GLTFLoader();
+    const loader = new GLTFLoader();
     
-    loader.load(
-        'models/scene.gltf',
-        function (gtlf) {
-            model = gtlf.scene; 
-            
-            // Center and scale the model
-            const box = new THREE.Box3().setFromObject(model);
-            const center = box.getCenter(new THREE.Vector3());
-            const size = box.getSize(new THREE.Vector3());
-            
-            const maxDim = Math.max(size.x, size.y, size.z);
-            const scale = 2.5 / maxDim;
-            model.scale.multiplyScalar(scale);
-            
-            model.position.x = -center.x * scale;
-            model.position.y = -center.y * scale;
-            model.position.z = -center.z * scale;
-            
-            // Enable shadows
-            model.traverse((child) => {
-                if (child.isMesh) {
-                    child.castShadow = true;
-                    child.receiveShadow = true;
-                }
-            });
-            
-            scene.add(model);
-            
-            // Check for animations
-            if (gltf.animations && gltf.animations.length > 0) {
-                mixer = new THREE.AnimationMixer(model);
-                const action = mixer.clipAction(gltf.animations[0]);
-                action.play();
+    loader.load('models/blub_hatsune_miku_statue0000_obj.glb', (gltf) => {
+        model = gltf.scene;
+        
+        // Center and scale the model
+        const box = new THREE.Box3().setFromObject(model);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        
+        const maxDim = Math.max(size.x, size.y, size.z);
+        const scale = 2.5 / maxDim;
+        model.scale.multiplyScalar(scale);
+        
+        model.position.x = -center.x * scale;
+        model.position.y = -center.y * scale + 1;
+        model.position.z = -center.z * scale;
+        
+        // Enable shadows
+        model.traverse((child) => {
+            if (child.isMesh) {
+                child.castShadow = true;
+                child.receiveShadow = true;
             }
-            
-            console.log('Model loaded successfully!');
-        },
-        function (xhr) {
-            const percentComplete = (xhr.loaded / xhr.total) * 100;
-            console.log('Model loading: ' + Math.round(percentComplete) + '%');
-        },
-        function (error) {
-            console.error('Error loading model:', error);
+        });
+        
+        // Check for animations
+        if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(model);
+            const action = mixer.clipAction(gltf.animations[0]);
+            action.play();
         }
-    );
+        
+        scene.add(model);
+        console.log('Model loaded successfully!');
+    }, 
+    (xhr) => {
+        const percentComplete = (xhr.loaded / xhr.total) * 100;
+        console.log('Model loading: ' + Math.round(percentComplete) + '%');
+    },
+    (error) => {
+        console.error('Error loading model:', error);
+    });
 }
 
 // Handle mouse movement
