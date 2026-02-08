@@ -1,139 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team Portfolio</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Portfolio</title>
 
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-  <!-- Three.js Import Map -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/Index_style.css" />
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/Index_style.css" />
 </head>
-
 <body>
 
-<!-- NAV -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="#">Home Page</a>
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="home" class="hero-section position-relative text-center">
-  <div class="container">
-
-    <!-- Floating Text Card -->
-    <div class="hero-text glass-card mx-auto mb-4">
-      <h1 class="display-4 fw-bold mb-3">
-        Group's <span class="accent">Information Website</span>
-      </h1>
-      <p class="lead mb-4">
-        A living, breathing virtual idol — rendered in real-time 3D.
-      </p>
-      <button class="btn btn-primary btn-lg me-2">Explore</button>
-      <button class="btn btn-outline-light btn-lg">Learn More</button>
-    </div>
-
-    <!-- Centered Model -->
-    <div class="d-flex justify-content-center">
-      <div id="canvas-container"></div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ABOUT -->
-<section id="about" class="py-5 text-center">
-  <div class="container">
-    <h2 class="display-4 mb-4"><b>About the Model (Hatsune Miku)</b></h2>
-    <p class="lead">
-Hatsune Miku is a virtual pop singer created by Crypton Future Media in 2007. She’s powered by Vocaloid software, which lets people type in lyrics and melodies that Miku then “sings” using a synthesized voice. Visually, she’s known for her teal twin-tails and futuristic outfit, but her real magic is that she’s community-driven: fans around the world create her songs, art, concerts, and even games. Over time, she’s become a global pop icon and a symbol of how technology and creativity can mix in totally new ways. 🎤💙
-    </p>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section id="gallery" class="py-5">
-  <div class="container">
-    <h2 class="display-4 text-center mb-5">Team Members</h2>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100">
-          <img src="https://via.placeholder.com/400x200" class="card-img-top" />
-          <div class="card-body">
-            <h5>Interactive 3D</h5>
-            <p>Cursor-based head tracking in real time.</p>
-          </div>
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Home Page</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100">
-          <img src="https://via.placeholder.com/400x200" class="card-img-top" />
-          <div class="card-body">
-            <h5>Smooth Animation</h5>
-            <p>Natural motion with easing and interpolation.</p>
-          </div>
+    </nav>
+
+    <!-- HERO -->
+<section id="home" class="hero-section position-relative">
+    <div class="container h-100 d-flex align-items-center">
+        <div class="row w-100 align-items-center">
+            <!-- Text on the left -->
+            <div class="col-md-6 text-start">
+                <div class="hero-text glass-card mb-4">
+                    <h1 class="display-4 fw-bold mb-3">
+                        Welcome to <br>
+                        <span class="accent">Team's Information Website</span>
+                    </h1>
+                    <p class="lead mb-4">Final Project for IT Elective 1</p>
+                </div>
+            </div>
+
+            <!-- Canvas on the right -->
+            <div class="col-md-6 d-flex justify-content-center">
+                <div id="canvas-container"></div>
+            </div>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100">
-          <img src="https://via.placeholder.com/400x200" class="card-img-top" />
-          <div class="card-body">
-            <h5>WebGL Powered</h5>
-            <p>High-performance rendering directly in your browser.</p>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="py-5 text-center">
-  <div class="container">
-    <h2 class="display-4 mb-3">Get in Touch</h2>
-    <p class="lead mb-4">Questions? Feedback? Fan mail? 💙</p>
-    <form class="mx-auto" style="max-width: 500px;">
-      <input class="form-control mb-3" placeholder="Your Email" />
-      <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
-      <button class="btn btn-primary btn-lg w-100">Send Message</button>
-    </form>
-  </div>
-</section>
 
-<footer class="py-4 text-center">
-  © 2024 Hatsune Miku Interactive
-</footer>
+    <!-- ABOUT -->
+    <section id="about" class="py-5 text-center">
+        <div class="container">
+            <h2 class="display-4 mb-4"><b>About the Model (Hatsune Miku)</b></h2>
+            <p class="lead">
+                Hatsune Miku is a virtual pop singer created by Crypton Future Media in 2007. She’s powered by Vocaloid software, 
+                which lets people type in lyrics and melodies that Miku then “sings” using a synthesized voice. 
+                Visually, she’s known for her teal twin-tails and futuristic outfit, but her real magic is that she’s community-driven: 
+                fans around the world create her songs, art, concerts, and even games. Over time, she’s become a global pop icon 
+                and a symbol of how technology and creativity can mix in totally new ways. 🎤💙
+            </p>
+        </div>
+    </section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script type="module" src="js/Index_main.js"></script>
+    <!-- GALLERY -->
+    <section id="gallery" class="py-5">
+        <div class="container">
+            <h2 class="display-4 text-center mb-5">Team Members</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <img src="https://via.placeholder.com/400x200" class="card-img-top" />
+                        <div class="card-body">
+                            <h5>Carlos Miguel Osorio</h5>
+                            <p>Frontend Developer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <img src="https://via.placeholder.com/400x200" class="card-img-top" />
+                        <div class="card-body">
+                            <h5>Christian Fiel Valerio</h5>
+                            <p>Backend Developer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <img src="https://via.placeholder.com/400x200" class="card-img-top" />
+                        <div class="card-body">
+                            <h5>Carl Michael Toribio</h5>
+                            <p>Documentation Specialist (Pancit Canton Chef)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <img src="https://via.placeholder.com/400x200" class="card-img-top" />
+                        <div class="card-body">
+                            <h5>Shawn Allen Rubin</h5>
+                            <p>Project Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-5 text-center">
+        <div class="container">
+            <h2 class="display-4 mb-3">Get in Touch</h2>
+            <p class="lead mb-4">Questions? Feedback? Fan mail? 💙</p>
+            <form class="mx-auto" style="max-width: 500px;">
+                <input class="form-control mb-3" placeholder="Your Email" />
+                <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+                <button class="btn btn-primary btn-lg w-100">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center">
+        © 2024 Hatsune Miku Interactive
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/Index_main.js"></script>
 </body>
 </html>
