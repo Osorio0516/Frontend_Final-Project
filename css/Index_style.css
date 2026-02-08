@@ -19,25 +19,6 @@ body {
   scroll-behavior: smooth;
 }
 
-/* Navbar */
-.navbar {
-  backdrop-filter: blur(12px);
-  background: var(--primary-dark) !important;
-}
-
-.navbar-brand {
-  color: var(--accent-teal) !important;
-  letter-spacing: 1px;
-}
-
-.nav-link {
-  transition: color 0.3s ease;
-}
-
-.nav-link:hover {
-  color: var(--primary-light) !important;
-}
-
 /* Hero Section */
 .hero-section {
     min-height: 100vh;

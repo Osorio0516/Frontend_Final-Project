@@ -1,90 +1,127 @@
-     * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* Reset & basics */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+body {
+    background-color: #000000; /* Base black */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-        .game-container {
-            text-align: center;
-        }
+/* Game Container */
+.game-container {
+    margin-top: 120px;
+    text-align: center;
+}
 
-        h1 {
-            color: white;
-            margin-bottom: 20px;
-            font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
+h1 {
+    color: #F6F6F6; /* light text */
+    text-shadow: 2px 2px 6px rgba(162, 213, 198, 0.7); /* soft green glow */
+    margin-bottom: 30px;
+}
 
-        .difficulty-selector,
-        .control-selector {
-            margin-bottom: 15px;
-        }
+/* Cards */
+.card {
+    border-radius: 12px;
+    border: 2px solid #CFFFE2; /* neon green border */
+    background-color: #000000; /* black background */
+    box-shadow: 0 0 15px rgba(207, 255, 226, 0.5); /* neon glow */
+}
 
-        button {
-            padding: 10px 20px;
-            margin: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            border: 2px solid #00ff00;
-            border-radius: 5px;
-            background-color: transparent;
-            color: white;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
+/* Buttons */
+button {
+    font-weight: bold;
+    transition: all 0.3s ease;
+    color: #F6F6F6;
+    border: 2px solid #CFFFE2;
+    background-color: transparent;
+}
 
-        button:hover {
-            background-color: #00ff00;
-            color: #000;
-        }
+button:hover {
+    background-color: #CFFFE2;
+    color: #000000;
+    border-color: #CFFFE2;
+}
 
-        button.active {
-            background-color: #00ff00;
-            color: #000;
-        }
+.difficulty-btn.active,
+#wasdBtn.active,
+#mouseBtn.active {
+    background-color: #CFFFE2 !important;
+    color: #000000 !important;
+}
 
-        canvas {
-            display: block;
-            background: linear-gradient(to bottom, #004d0d, #008020);
-            border: 4px solid #00ff00;
-            border-radius: 8px;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.7);
-            margin: 0 auto;
-        }
+/* Canvas */
+canvas {
+    display: block;
+    background-color: #000000; /* pure black */
+    border: 4px solid #CFFFE2;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(207, 255, 226, 0.6), 0 10px 30px rgba(0, 0, 0, 0.7);
+    margin: 20px auto;
+}
 
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.9);
-            justify-content: center;
-            align-items: center;
-        }
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.9); /* black overlay */
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+    transition: opacity 0.3s ease;
+}
 
-        .modal.show {
-            display: flex;
-        }
+.modal.show {
+    display: flex;
+    animation: fadeIn 0.5s ease forwards;
+}
 
-        .modal-content {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 40px;
-            border-radius: 15px;
-            text-align: center;
-            border: 3px solid #00ff00;
-        }
+.modal-content {
+    border-radius: 15px;
+    background-color: #000000; /* black background */
+    border: 3px solid #CFFFE2; /* neon green border */
+    text-align: center;
+    padding: 40px;
+    box-shadow: 0 0 30px rgba(207, 255, 226, 0.7),
+                0 0 50px rgba(162, 213, 198, 0.5);
+    transform: scale(0.8);
+    animation: popIn 0.4s forwards;
+}
 
-        .modal-content h2,
-        .modal-content p {
-            color: white;
-            margin-bottom: 20px;
-        }
-    
+.modal-content h2 {
+    color: #CFFFE2; /* neon green title */
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px #CFFFE2, 0 0 20px #A2D5C6;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: #F6F6F6; /* light text for score */
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* Modal buttons */
+.modal-content .btn {
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+}
+
+.modal-content .btn-success {
+    background-color: #CFFFE2;
+    color: #000000;
+    border-color: #CFFFE2;
+    box-shadow: 0 0 10px #CFFFE2, 0 0 20px #A2D5C6;
+}
+
+.modal-content .btn-success:hover {
+    background-color: #A2D5C6;
+    border-color: #A2D5C6;
+    color: #000000;
+    box-shadow: 0 0 20px #CFFFE2, 0 0 30px #A2D5C6;
+}
