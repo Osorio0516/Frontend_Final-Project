@@ -1,96 +1,206 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'three';
 
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(
-  60,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
-);
+// Three.js Scene Setup
+let scene, camera, renderer, model, mixer;
+let mouse = { x: 0, y: 0 };
+let raycaster = new THREE.Raycaster();
+let lookAtTarget = new THREE.Vector3(0, 1, 0);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-document.body.appendChild(renderer.domElement);
+// Initialize the scene
+function init() {
+    const canvas = document.getElementById('model-canvas');
+    const container = document.getElementById('canvas-container');
+    
+    // Create scene
+    scene = new THREE.Scene();
+    scene.background = null; // Transparent background
+    
+    // Create camera
+    camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        1000
+    );
+    camera.position.set(0, 1, 3);
+    camera.lookAt(0, 1, 0);
+    
+    // Create renderer
+    renderer = new THREE.WebGLRenderer({ 
+        canvas: canvas,
+        alpha: true,
+        antialias: true
+    });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    
+    // Add lights
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+    
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight.position.set(5, 10, 7);
+    directionalLight.castShadow = true;
+    scene.add(directionalLight);
+    
+    const pointLight1 = new THREE.PointLight(0x00d9ff, 0.5);
+    pointLight1.position.set(-3, 2, 3);
+    scene.add(pointLight1);
+    
+    const pointLight2 = new THREE.PointLight(0xff69b4, 0.5);
+    pointLight2.position.set(3, 2, 3);
+    scene.add(pointLight2);
+    
+    // Load the model
+    loadModel();
+    
+    // Handle window resize
+    window.addEventListener('resize', onWindowResize, false);
+    
+    // Track mouse movement
+    document.addEventListener('mousemove', onMouseMove, false);
+    
+    // Start animation loop
+    animate();
+}
 
-// Lighting
-const light = new THREE.DirectionalLight(0xffffff, 1);
-light.position.set(5, 10, 7);
-scene.add(light);
+// Load the GLB model
+function loadModel() {
+    const loader = new THREE.GLTFLoader();
+    
+    loader.load(
+        'models/scene.gltf',
+        function (gtlf) {
+            model = gtlf.scene; 
+            
+            // Center and scale the model
+            const box = new THREE.Box3().setFromObject(model);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+            
+            const maxDim = Math.max(size.x, size.y, size.z);
+            const scale = 2.5 / maxDim;
+            model.scale.multiplyScalar(scale);
+            
+            model.position.x = -center.x * scale;
+            model.position.y = -center.y * scale;
+            model.position.z = -center.z * scale;
+            
+            // Enable shadows
+            model.traverse((child) => {
+                if (child.isMesh) {
+                    child.castShadow = true;
+                    child.receiveShadow = true;
+                }
+            });
+            
+            scene.add(model);
+            
+            // Check for animations
+            if (gltf.animations && gltf.animations.length > 0) {
+                mixer = new THREE.AnimationMixer(model);
+                const action = mixer.clipAction(gltf.animations[0]);
+                action.play();
+            }
+            
+            console.log('Model loaded successfully!');
+        },
+        function (xhr) {
+            const percentComplete = (xhr.loaded / xhr.total) * 100;
+            console.log('Model loading: ' + Math.round(percentComplete) + '%');
+        },
+        function (error) {
+            console.error('Error loading model:', error);
+        }
+    );
+}
 
-// Cursor normalized position
-let mouseX = 0;
-let mouseY = 0;
+// Handle mouse movement
+function onMouseMove(event) {
+    // Normalize mouse coordinates to -1 to 1
+    mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    
+    // Update raycaster to get 3D position from mouse
+    raycaster.setFromCamera(mouse, camera);
+    
+    // Create a plane at the model's position to project mouse onto
+    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const intersectPoint = new THREE.Vector3();
+    raycaster.ray.intersectPlane(plane, intersectPoint);
+    
+    if (intersectPoint) {
+        // Add some depth based on mouse Y position
+        lookAtTarget.x = intersectPoint.x * 2;
+        lookAtTarget.y = intersectPoint.y * 2 + 1;
+        lookAtTarget.z = 3 + mouse.y * 2;
+    }
+}
 
-window.addEventListener("mousemove", (e) => {
-  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-  mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-});
+// Handle window resize
+function onWindowResize() {
+    const container = document.getElementById('canvas-container');
+    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(container.clientWidth, container.clientHeight);
+}
 
-// Load Miku
-const loader = new GLTFLoader();
-loader.load("models/scene.gltf", (gltf) => {
-
-  const miku = gltf.scene;
-  miku.scale.set(1.5, 1.5, 1.5);
-  scene.add(miku);
-
-  // Try to automatically find head + eyes
-  let headBone = miku.getObjectByName("Head") ||
-                 miku.getObjectByName("head") ||
-                 miku.getObjectByName("J_Bip_C_Head");
-
-  let leftEye = miku.getObjectByName("Eye_L") ||
-                miku.getObjectByName("LeftEye") ||
-                miku.getObjectByName("eye_L");
-
-  let rightEye = miku.getObjectByName("Eye_R") ||
-                 miku.getObjectByName("RightEye") ||
-                 miku.getObjectByName("eye_R");
-
-  if (!headBone) console.warn("⚠️ Head bone not found — tell me the bone names!");
-  if (!leftEye || !rightEye) console.warn("⚠️ Eye bones not found — I can map them for you!");
-
-  let targetRotation = 0;
-  let currentRotation = 0;
-
-  function animate() {
+// Animation loop
+function animate() {
     requestAnimationFrame(animate);
-
-    // Body rotation (subtle)
-    currentRotation += (mouseX * 0.6 - currentRotation) * 0.05;
-    miku.rotation.y = currentRotation;
-
-    // Head tracking
-    if (headBone) {
-      headBone.rotation.y = mouseX * 0.5;
-      headBone.rotation.x = mouseY * 0.3;
+    
+    // Make the model look at the cursor position
+    if (model) {
+        // Get the model's current position
+        const modelPosition = new THREE.Vector3();
+        model.getWorldPosition(modelPosition);
+        
+        // Calculate direction to look at target
+        const targetPosition = lookAtTarget.clone();
+        
+        // Smoothly interpolate the model's rotation to look at the target
+        const direction = new THREE.Vector3();
+        direction.subVectors(targetPosition, modelPosition).normalize();
+        
+        // Create a quaternion for smooth rotation
+        const targetQuaternion = new THREE.Quaternion();
+        const lookAtMatrix = new THREE.Matrix4();
+        lookAtMatrix.lookAt(modelPosition, targetPosition, new THREE.Vector3(0, 1, 0));
+        targetQuaternion.setFromRotationMatrix(lookAtMatrix);
+        
+        // Smoothly interpolate (slerp) to the target rotation
+        model.quaternion.slerp(targetQuaternion, 0.05);
     }
-
-    // Eye tracking
-    if (leftEye && rightEye) {
-      const eyeTurnY = mouseX * 0.3;
-      const eyeTurnX = mouseY * 0.2;
-
-      leftEye.rotation.y = eyeTurnY;
-      rightEye.rotation.y = eyeTurnY;
-
-      leftEye.rotation.x = eyeTurnX;
-      rightEye.rotation.x = eyeTurnX;
+    
+    // Update animation mixer if exists
+    if (mixer) {
+        mixer.update(0.01);
     }
-
+    
+    // Render the scene
     renderer.render(scene, camera);
-  }
+}
 
-  animate();
+// Smooth scroll for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
 });
 
-// Camera position
-camera.position.set(0, 1.5, 3);
-
-// Resize handling
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
+// Initialize when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
