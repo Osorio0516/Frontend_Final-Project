@@ -30,6 +30,7 @@ let enemies = [];
 let enemyMoveCooldown = 0;
 const ENEMY_DELAY = 2;
 
+// ===== Game Logic and stats =====
 function initGame() {
     snake = [{ x: 10, y: 10 }];
     food = generateFood();
@@ -43,12 +44,12 @@ function initGame() {
     currentSpeed = difficultySettings[currentDifficulty];
     modal.classList.remove('show');
 }
-
+// ===== Drawing Functions =====
 function drawSquare(x, y, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x * gridSize, y * gridSize, gridSize, gridSize);
 }
-
+// ===== Main Game Loop =====
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     snake.forEach(s => drawSquare(s.x, s.y, 'lime'));
@@ -58,7 +59,7 @@ function draw() {
     ctx.font = 'bold 20px Arial';
     ctx.fillText(`Score: ${score}`, 10, 30);
 }
-
+// ===== Game Logic =====
 function update() {
     if (!gameActive) return;
     canChangeDirection = true;
@@ -84,7 +85,7 @@ function update() {
 
     if (currentDifficulty === 'hard') updateEnemies();
 }
-
+// ===== Food Generation =====
 function generateFood() {
     let pos;
     do {
