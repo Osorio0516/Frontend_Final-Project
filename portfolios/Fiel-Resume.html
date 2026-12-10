@@ -3,244 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Resume</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #2a2a2a;
-            padding: 40px 20px;
-        }
-        
-        .resume {
-            max-width: 850px;
-            margin: 0 auto;
-            background-color: white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.3);
-        }
-        
-        .header {
-            background-color: #000000;
-            color: #CFFFE2;
-            padding: 50px;
-            text-align: center;
-        }
-        
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        
-        .header p {
-            font-size: 1.1em;
-            color: #A2D5C6;
-        }
-        
-        .contact-info {
-            background-color: #A2D5C6;
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        
-        .contact-info span {
-            color: #000000;
-            font-size: 0.95em;
-        }
-
-        /* BUTTON STYLE */
-        .nav-button {
-            background-color: #000000;
-            color: #CFFFE2;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.1em;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .nav-button:hover {
-            background-color: #A2D5C6;
-            color: #000000;
-        }
-        
-        .content {
-            padding: 40px 50px;
-        }
-        
-        .section {
-            margin-bottom: 35px;
-        }
-        
-        .section h2 {
-            color: #000000;
-            border-bottom: 3px solid #CFFFE2;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            font-size: 1.5em;
-        }
-        
-        .job, .education-item, .skill-category {
-            margin-bottom: 25px;
-        }
-        
-        .job h3, .education-item h3 {
-            color: #000000;
-            margin-bottom: 5px;
-        }
-        
-        .job .meta, .education-item .meta {
-            color: #A2D5C6;
-            font-style: italic;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-        
-        .job ul {
-            margin-left: 20px;
-            color: #000000;
-        }
-        
-        .job li {
-            margin-bottom: 8px;
-            line-height: 1.6;
-        }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-        
-        .skill-category h4 {
-            color: #000000;
-            background-color: #CFFFE2;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 4px;
-        }
-        
-        .skill-category ul {
-            list-style: none;
-            padding-left: 10px;
-        }
-        
-        .skill-category li {
-            color: #000000;
-            padding: 5px 0;
-            border-left: 3px solid #A2D5C6;
-            padding-left: 10px;
-            margin-bottom: 5px;
-        }
-        
-        @media print {
-            body {
-                padding: 0;
-                background-color: white;
-            }
-            .resume {
-                box-shadow: none;
-            }
-        }
-    </style>
-    <link rel="icon" type="media/x-icon" href="../media/Icon.jpg" />
+    <meta name="theme-color" content="#081011">
+    <title>Christian Fiel Valerio · Resume</title>
+    <link rel="icon" type="image/jpeg" href="../media/Icon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/Navbar_style.css" />
+    <link rel="stylesheet" href="../css/Resume_style.css" />
 </head>
 <body>
+    <div class="topbar">
+        <a href="../index.html#teamMember">&larr; Back to team</a>
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
 
-    <div class="resume">
-        <div class="header">
-            <h1>VALERIO, CHIRSTIAN FIEL S.</h1>
-            <p>Junior Web Developer</p>
-        </div>
-        
-        <div class="contact-info">
-            <span>📧 valerio.christian@email.com</span>
-            <span>📱 (555) 987-6543</span>
-            <span>📍 Talimundok sta Maria Magalang Pampanga</span>
-            <span>💼 linkedin.com/in/valeriochristian</span>
-        </div>
+    <article class="resume">
 
-        <!-- NAVIGATION BUTTON -->
-        <div style="text-align: center; margin: 30px 0;">
-            <a href="../index.html#teamMember">
-                <button class="nav-button">Home</button>
-            </a>
-        </div>
-        
-        <div class="content">
-            <div class="section">
-                <h2>PROFESSIONAL SUMMARY</h2>
-                <p>Passionate junior web developer with strong skills in HTML, CSS, JavaScript, and responsive design. Eager to contribute to dynamic web projects and grow within a collaborative team environment.</p>
+        <aside class="side">
+            <img class="avatar" src="../media/Fiel_Avatar.JPG" alt="Christian Fiel Valerio" />
+            <h2>Contact</h2>
+            <ul class="contact">
+                <li><span class="label">Email</span>valerio.christian@email.com</li>
+                <li><span class="label">Phone</span>(555) 987-6543</li>
+                <li><span class="label">Location</span>Talimundok sta Maria Magalang Pampanga</li>
+                <li><span class="label">LinkedIn</span>linkedin.com/in/valeriochristian</li>
+            </ul>
+            <h2>Skills</h2>
+            <div class="skill-group">
+                <h3>Programming</h3>
+                <ul class="tags">
+                    <li>JavaScript/TypeScript</li>
+                    <li>Java</li>
+                    <li>SQL</li>
+                    <li>Kotlin</li>
+                    <li>C#</li>
+                </ul>
             </div>
-            
-            <div class="section">
-                <h2>WORK EXPERIENCE</h2>
-                
-                <div class="job">
+            <div class="skill-group">
+                <h3>Frameworks</h3>
+                <ul class="tags">
+                    <li>React</li>
+                    <li>Node.js</li>
+                    <li>Spring Boot</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h3>Tools &amp; Technologies</h3>
+                <ul class="tags">
+                    <li>Eclipse</li>
+                    <li>Visual Studio</li>
+                    <li>Visual Code Studio</li>
+                    <li>Git</li>
+                    <li>IntelliJ IDEA</li>
+                </ul>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header>
+                <h1>VALERIO, CHIRSTIAN FIEL S.</h1>
+                <p class="role">Junior Web Developer</p>
+            </header>
+
+            <section class="block">
+                <h2>Professional Summary</h2>
+                <p>Passionate junior web developer with strong skills in HTML, CSS, JavaScript, and responsive design. Eager to contribute to dynamic web projects and grow within a collaborative team environment.</p>
+            </section>
+
+            <section class="block">
+                <h2>Work Experience</h2>
+                <div class="entry">
                     <h3>Junior Web Developer</h3>
-                    <div class="meta">Govement of Mabalacat</div>
+                    <p class="meta">Govement of Mabalacat</p>
                     <ul>
                         <li>Has experience in creating and maintaining web applications using HTML, CSS, and JavaScript</li>
                         <li>Worked closely with senior developers to implement responsive design principles</li>
                         <li>Assisted in debugging and optimizing web pages for performance and accessibility</li>
                     </ul>
                 </div>
-            </div>
-            
-            <div class="section">
-                <h2>EDUCATION</h2>
-                
-                <div class="education-item">
+            </section>
+
+            <section class="block">
+                <h2>Education</h2>
+                <div class="entry">
                     <h3>Bachelor of Science in Computer Science</h3>
-                    <div class="meta">National University Clark</div>
+                    <p class="meta">National University Clark</p>
                     <p>GPA: 1.0/4.0</p>
                 </div>
-            </div>
-            
-            <div class="section">
-                <h2>SKILLS</h2>
-                
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4>Programming</h4>
-                        <ul>
-                            <li>JavaScript/TypeScript</li>
-                            <li>Java</li>
-                            <li>SQL</li>
-                            <li>Kotlin</li>
-                            <li>C#</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h4>Frameworks</h4>
-                        <ul>
-                            <li>React</li>
-                            <li>Node.js</li>
-                            <li>Spring Boot</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h4>Tools & Technologies</h4>
-                        <ul>
-                            <li>Eclipse</li>
-                            <li>Visual Studio</li>
-                            <li>Visual Code Studio</li>
-                            <li>Git</li>
-                            <li>IntelliJ IDEA</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            </section>
         </div>
-    </div>
+    </article>
 </body>
 </html>

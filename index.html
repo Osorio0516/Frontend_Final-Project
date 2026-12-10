@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Team Portfolio — final project for IT Elective 1. Meet the team, explore a 3D Hatsune Miku model, and play Snake." />
+    <meta name="theme-color" content="#081011" />
     <title>Team Portfolio</title>
+    <script>document.documentElement.classList.add('js');</script>
 
-    <!-- Google Fonts -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="media/x-icon" href="media/Icon.jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="media/Icon.jpg" />
 
-    <!-- Three.js Import Map -->
+    <!-- Three.js import map -->
     <script type="importmap">
         {
             "imports": {
@@ -21,220 +24,226 @@
         }
     </script>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/Index_style.css" />
+    <!-- Bootstrap (grid, collapse, modal) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/Navbar_style.css" />
+    <link rel="stylesheet" href="css/Index_style.css" />
 </head>
 <body>
 
     <!-- NAV -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">Home Page</a>
-            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="snake.html">Snake Game</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#teamMember">Team Members</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
+            <div class="nav-shell w-100">
+                <a class="navbar-brand brand" href="#home">
+                    <img src="media/Icon.jpg" alt="" class="brand-mark" />
+                    <span>Team Portfolio</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-lg-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#teamMember">Team</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        <li class="nav-item ms-lg-2"><a class="nav-cta" href="snake.html">Play Snake <span aria-hidden="true">→</span></a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- HERO -->
-<section id="home" class="hero-section position-relative">
-    <div class="container h-100 d-flex align-items-center">
-        <div class="row w-100 align-items-center">
-            <!-- Text on the left -->
-            <div class="col-md-6 text-start">
-                <div class="hero-text glass-card mb-4">
-                    <h1 class="display-4 fw-bold mb-3">
-                        Welcome to <br>
-                        <span class="accent">Team's Information Website</span>
-                    </h1>
-                    <p class="lead mb-4">Final Project for IT Elective 1</p>
+    <main>
+        <!-- HERO -->
+        <section id="home" class="hero">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="container position-relative">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <p class="eyebrow">IT Elective 1 · Final Project</p>
+                        <h1 class="hero-title">
+                            Team’s<br />
+                            <span class="accent">Information</span><br />
+                            Website
+                        </h1>
+                        <p class="hero-lead">
+                            Meet the four people behind this project, explore a 3D Hatsune Miku model,
+                            and take a break with a game of Snake.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn-teal" href="#teamMember">Meet the team <span aria-hidden="true">↓</span></a>
+                            <a class="btn-ghost" href="snake.html">Play Snake</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="stage">
+                            <div class="stage-glow" aria-hidden="true"></div>
+                            <div id="canvas-container" role="img" aria-label="Interactive 3D Hatsune Miku statue that follows your cursor"></div>
+                            <div class="stage-loading" id="stageLoading">Loading 3D model…</div>
+                            <span class="stage-tag">Move your cursor — she follows</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Canvas on the right -->
-            <div class="col-md-6 d-flex justify-content-center">
-                <div id="canvas-container"></div>
+        <!-- ABOUT -->
+        <section id="about" class="section about">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-md-5 col-lg-4 reveal">
+                        <figure class="about-figure">
+                            <img src="media/Hatsune Miku.jpg" alt="Hatsune Miku" class="img-fluid" />
+                        </figure>
+                    </div>
+
+                    <div class="col-md-7 col-lg-8 reveal">
+                        <p class="eyebrow">About the model</p>
+                        <h2 class="section-title">Hatsune Miku</h2>
+                        <p class="about-text">
+                            Hatsune Miku is a virtual pop singer created by Crypton Future Media in 2007.
+                            She’s powered by Vocaloid software, which lets people type in lyrics and melodies
+                            that Miku then “sings” using a synthesized voice. Visually, she’s known for her teal
+                            twin-tails and futuristic outfit, but her real magic is that she’s community-driven:
+                            fans around the world create her songs, art, concerts, and even games. Over time,
+                            she’s become a global pop icon and a symbol of how technology and creativity can
+                            mix in totally new ways.
+                        </p>
+                        <ul class="chips" aria-label="Quick facts">
+                            <li>Virtual singer</li>
+                            <li>Crypton Future Media</li>
+                            <li>Created 2007</li>
+                            <li>Vocaloid</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
 
+        <!-- TEAM -->
+        <section id="teamMember" class="section team">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">The team</p>
+                    <h2 class="section-title">Team Members</h2>
+                    <p class="section-sub">Select a card to read each member’s resume.</p>
+                </div>
 
-<!-- ABOUT -->
-<section id="about" class="py-5 text-dark" style="background: var(--accent-teal);">
-  <div class="container">
-    <h2 class="display-4 mb-4 text-center"><b>About the Model (Hatsune Miku)</b></h2>
-    
-    <div class="row align-items-center">
-      <!-- Image on the left -->
-      <div class="col-md-4 text-center mb-3 mb-md-0">
-        <img src="media/Hatsune Miku.jpg" alt="Hatsune Miku" class="img-fluid rounded-4 shadow-lg" />
-      </div>
-      
-      <!-- Description on the right -->
-      <div class="col-md-8">
-        <p class="lead">
-          Hatsune Miku is a virtual pop singer created by Crypton Future Media in 2007. She’s powered by Vocaloid software, 
-          which lets people type in lyrics and melodies that Miku then “sings” using a synthesized voice. 
-          Visually, she’s known for her teal twin-tails and futuristic outfit, but her real magic is that she’s community-driven: 
-          fans around the world create her songs, art, concerts, and even games. Over time, she’s become a global pop icon 
-          and a symbol of how technology and creativity can mix in totally new ways. 🎤💙
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <a class="member" href="portfolios/Carlos-Resume.html">
+                            <img src="media/Carlos_Avatar2.gif" alt="Carlos Miguel Osorio" class="member-avatar" />
+                            <h3 class="member-name">Carlos Miguel Osorio</h3>
+                            <p class="member-role">Frontend Developer</p>
+                            <span class="member-link">View resume <span aria-hidden="true">→</span></span>
+                        </a>
+                    </div>
 
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <a class="member" href="portfolios/Fiel-Resume.html">
+                            <img src="media/Fiel_Avatar.JPG" alt="Christian Fiel Valerio" class="member-avatar" />
+                            <h3 class="member-name">Christian Fiel Valerio</h3>
+                            <p class="member-role">Backend Developer</p>
+                            <span class="member-link">View resume <span aria-hidden="true">→</span></span>
+                        </a>
+                    </div>
 
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <a class="member" href="portfolios/Carl-Resume.html">
+                            <img src="media/Carl_Avatar.png" alt="Carl Michael Toribio" class="member-avatar" />
+                            <h3 class="member-name">Carl Michael Toribio</h3>
+                            <p class="member-role">Documentation Specialist (Pancit Canton Chef)</p>
+                            <span class="member-link">View resume <span aria-hidden="true">→</span></span>
+                        </a>
+                    </div>
 
-    <!-- Team Members -->
-<section id="teamMember" class="py-5" style="background-color: #1a1a1a;">
-  <div class="container">
-    <h2 class="display-4 text-center mb-5" style="color: #F6F6F6;">Team Members</h2>
-    <div class="row g-4 justify-content-center">
-
-      <!-- Team Member 1 -->
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card h-100 text-center" style="background-color: #333;">
-          <a href="portfolios/Carlos-Resume.html" class="text-decoration-none d-block" style="color: #F6F6F6;">
-            <img src="media/Carlos_Avatar2.gif" class="card-img-top avatar-img rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" />
-            <div class="card-body">
-              <h5 class="card-title" style="color: #F6F6F6;"><b>Carlos Miguel Osorio</b></h5>
-              <p class="card-text" style="color: #F6F6F6;">Frontend Developer</p>
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <a class="member" href="portfolios/Shawn-Resume.html">
+                            <img src="media/Shawn_Avatar.png" alt="Shawn Allen Rubin" class="member-avatar" />
+                            <h3 class="member-name">Shawn Allen Rubin</h3>
+                            <p class="member-role">Project Manager</p>
+                            <span class="member-link">View resume <span aria-hidden="true">→</span></span>
+                        </a>
+                    </div>
+                </div>
             </div>
-          </a>
-        </div>
-      </div>
+        </section>
 
-      <!-- Team Member 2 -->
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card h-100 text-center" style="background-color: #333;">
-          <a href="portfolios/Fiel-Resume.html" class="text-decoration-none d-block" style="color: #F6F6F6;">
-            <img src="media/Fiel_Avatar.JPG" class="card-img-top avatar-img rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" />
-            <div class="card-body">
-              <h5 class="card-title" style="color: #F6F6F6;"><b>Christian Fiel Valerio</b></h5>
-              <p class="card-text" style="color: #F6F6F6;">Backend Developer</p>
+        <!-- CONTACT -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <div class="row g-5 align-items-start">
+                    <div class="col-lg-5 reveal">
+                        <p class="eyebrow">Contact</p>
+                        <h2 class="section-title">Get in touch</h2>
+                        <p class="section-sub">Questions? Feedback? Send us a note, or leave a quick rating of the site.</p>
+                        <button type="button" class="btn-ghost mt-2" data-bs-toggle="modal" data-bs-target="#rateUsModal">
+                            <span aria-hidden="true">★</span> Rate us
+                        </button>
+                    </div>
+
+                    <div class="col-lg-7 reveal">
+                        <form class="contact-card" id="contactForm" novalidate>
+                            <div class="field">
+                                <label for="contactEmail">Your email</label>
+                                <input id="contactEmail" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+                            </div>
+                            <div class="field">
+                                <label for="contactMessage">Your message</label>
+                                <textarea id="contactMessage" name="message" class="form-control" rows="5" placeholder="What’s on your mind?" required></textarea>
+                            </div>
+                            <button class="btn-teal w-100" type="submit">Send message</button>
+                            <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
             </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Team Member 3 -->
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card h-100 text-center" style="background-color: #333;">
-          <a href="portfolios/Carl-Resume.html" class="text-decoration-none d-block" style="color: #F6F6F6;">
-            <img src="media/Carl_Avatar.png" class="card-img-top avatar-img rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" />
-            <div class="card-body">
-              <h5 class="card-title" style="color: #F6F6F6;"><b>Carl Michael Toribio</b></h5>
-              <p class="card-text" style="color: #F6F6F6;">Documentation Specialist (Pancit Canton Chef)</p>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Team Member 4 -->
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card h-100 text-center" style="background-color: #333;">
-          <a href="portfolios/Shawn-Resume.html" class="text-decoration-none d-block" style="color: #F6F6F6;">
-            <img src="media/Shawn_Avatar.png" class="card-img-top avatar-img rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" />
-            <div class="card-body">
-              <h5 class="card-title" style="color: #F6F6F6;"><b>Shawn Allen Rubin</b></h5>
-              <p class="card-text" style="color: #F6F6F6;">Project Manager</p>
-            </div>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="py-5 text-center">
-        <div class="container">
-            <h2 class="display-4 mb-3">Get in Touch</h2>
-            <p class="lead mb-4">Questions? Feedback?</p>
-            <form class="mx-auto" style="max-width: 500px;">
-                <input class="form-control mb-3" placeholder="Your Email" />
-                <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
-                <button class="btn btn-primary btn-lg w-100">Send Message</button>
-            </form>
-        </div>
-        <br>  
-
-    <button
-        type="button"
-        class="btn btn-outline-info btn-lg"
-        data-bs-toggle="modal"
-        data-bs-target="#rateUsModal">
-        ⭐ Rate Us
-    </button>
-    </section>
+        </section>
+    </main>
 
     <!-- RATE US MODAL -->
-    <div class="modal fade" id="rateUsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="rateUsModal" tabindex="-1" aria-labelledby="rateUsTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content bg-dark text-light border-0 rounded-4">
-
-                <div class="modal-header border-0">
-                    <h5 class="modal-title text-info fw-bold">
-                        Rate Our Website
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            <div class="modal-content rate-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title" id="rateUsTitle">Rate our website</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <div class="modal-body text-center">
-                    <p class="mb-3">How was your experience?</p>
+                    <p class="mb-2 text-secondary">How was your experience?</p>
 
-                    <!-- FIXED STAR RATING -->
-                    <div class="star-rating mb-3">
-                        <input type="radio" name="rating" id="star5" value="5">
-                        <label for="star5">★</label>
-
-                        <input type="radio" name="rating" id="star4" value="4">
-                        <label for="star4">★</label>
-
-                        <input type="radio" name="rating" id="star3" value="3">
-                        <label for="star3">★</label>
-
-                        <input type="radio" name="rating" id="star2" value="2">
-                        <label for="star2">★</label>
-
-                        <input type="radio" name="rating" id="star1" value="1">
-                        <label for="star1">★</label>
+                    <div class="star-rating mb-3" role="radiogroup" aria-label="Rating">
+                        <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 stars">★</label>
+                        <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars">★</label>
+                        <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars">★</label>
+                        <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars">★</label>
+                        <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star">★</label>
                     </div>
 
-                    <textarea
-                        class="form-control bg-black text-light border-secondary"
-                        rows="3"
-                        placeholder="Leave a comment (optional)"></textarea>
+                    <textarea class="form-control" rows="3" placeholder="Leave a comment (optional)" aria-label="Comment"></textarea>
+                    <p class="form-status mt-3 mb-0" id="rateStatus" role="status" aria-live="polite"></p>
                 </div>
 
-                <div class="modal-footer border-0">
-                    <button type="button" class="btn btn-info w-100">
-                        Submit Rating
-                    </button>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn-teal w-100" id="rateSubmit">Submit rating</button>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <footer class="py-4 text-center">
-        ©2026 Team Portfolio. All rights reserved.
+    <footer class="site-footer">
+        <div class="container">
+            <span>© 2026 Team Portfolio. All rights reserved.</span>
+            <span><a href="snake.html">Snake</a> &nbsp;·&nbsp; <a href="#home">Back to top ↑</a></span>
+        </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/Site_main.js"></script>
     <script type="module" src="js/Index_main.js"></script>
 </body>
 </html>

@@ -1,126 +1,101 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// Scene
+const container = document.getElementById('canvas-container');
+const loadingEl = document.getElementById('stageLoading');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Scene / camera / renderer ----------
 const scene = new THREE.Scene();
 
-// Camera
-const camera = new THREE.PerspectiveCamera(
-    70,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1000
-);
-camera.position.z = 3.4;
-camera.position.y = 0;
+const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 1000);
+camera.position.set(0, 0, 3.4);
 
-// Renderer
-const container = document.getElementById('canvas-container');
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-renderer.outputEncoding = THREE.sRGBEncoding; // Better colors
-renderer.setPixelRatio(window.devicePixelRatio);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 container.appendChild(renderer.domElement);
 
-// ----------- Proper resize to prevent stretching ----------- //
 function resizeRenderer() {
-    const width = container.offsetWidth;   // Use offsetWidth for real container size
-    const height = container.offsetHeight; // Use offsetHeight
-    renderer.setSize(width, height, false); // False prevents automatic style resizing
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+  if (!width || !height) return;
+  renderer.setSize(width, height, false); // CSS controls the displayed size
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
 }
-
-// Initial resize
 resizeRenderer();
+new ResizeObserver(resizeRenderer).observe(container);
 
-// Resize on window change
-window.addEventListener('resize', resizeRenderer);
+// ---------- Lighting (teal key, pink fill) ----------
+scene.add(new THREE.AmbientLight(0xffffff, 0.45));
 
-// Mouse rotation
-let mouse = { x: 0, y: 0 };
-let targetRotation = { x: 0, y: 0 };
-let model = null;
-
-// ----------- Lighting Upgrade ----------- //
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
-scene.add(ambientLight);
-
-const keyLight = new THREE.DirectionalLight(0x00d9ff, 1.0);
+const keyLight = new THREE.DirectionalLight(0x39c5bb, 1.6);
 keyLight.position.set(5, 5, 5);
-keyLight.castShadow = true;
-keyLight.shadow.mapSize.width = 1024;
-keyLight.shadow.mapSize.height = 1024;
 scene.add(keyLight);
 
-const fillLight = new THREE.DirectionalLight(0xff69b4, 0.6);
+const fillLight = new THREE.DirectionalLight(0xff7aac, 0.8);
 fillLight.position.set(-3, 2, -4);
 scene.add(fillLight);
 
-const rimLight = new THREE.PointLight(0xffffff, 0.4);
+const rimLight = new THREE.PointLight(0xffffff, 0.6);
 rimLight.position.set(0, 3, -6);
 scene.add(rimLight);
 
-const floorLight = new THREE.DirectionalLight(0xffffff, 0.05);
-floorLight.position.set(0, -3, 0);
-scene.add(floorLight);
+// ---------- Model ----------
+let model = null;
 
-// ----------- Load Model ----------- //
-const loader = new GLTFLoader();
-loader.load(
-    'js/models/blub_hatsune_miku_statue0000_obj.glb',
-    (glb) => {
-        model = glb.scene;
+new GLTFLoader().load(
+  'js/models/blub_hatsune_miku_statue0000_obj.glb',
+  (glb) => {
+    model = glb.scene;
 
-        // Center & scale (unchanged)
-        const box = new THREE.Box3().setFromObject(model);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const scale = 3 / maxDim;
-        model.scale.multiplyScalar(scale);
-        model.position.x = -center.x * scale;
-        model.position.y = -center.y * scale;
-        model.position.z = -center.z * scale;
+    // Centre and scale to a consistent size
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const scale = 3 / Math.max(size.x, size.y, size.z);
+    model.scale.multiplyScalar(scale);
+    model.position.copy(center).multiplyScalar(-scale);
 
-        scene.add(model);
-        console.log('Model loaded with pretty lighting!');
-    },
-    (xhr) => console.log((xhr.loaded / xhr.total) * 100 + '% loaded'),
-    (error) => console.error('Error loading model:', error)
+    scene.add(model);
+    loadingEl?.classList.add('done');
+  },
+  undefined,
+  (error) => {
+    console.error('Error loading model:', error);
+    if (loadingEl) loadingEl.textContent = 'Could not load the 3D model.';
+  }
 );
 
-// Mouse movement
-document.addEventListener('mousemove', (event) => {
-    mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-    targetRotation.y = mouse.x * Math.PI * 0.3;
-    targetRotation.x = -mouse.y * Math.PI * 0.15;
-});
-
-// Animate
-function animate() {
-    requestAnimationFrame(animate);
-
-    if (model) {
-        model.rotation.y += (targetRotation.y - model.rotation.y) * 0.05;
-        model.rotation.x += (targetRotation.x - model.rotation.x) * 0.05;
-    }
-
-    renderer.render(scene, camera);
+// ---------- Pointer follow ----------
+const target = { x: 0, y: 0 };
+if (!reduceMotion) {
+  window.addEventListener('pointermove', (e) => {
+    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+    const ny = -(e.clientY / window.innerHeight) * 2 + 1;
+    target.y = nx * Math.PI * 0.3;
+    target.x = -ny * Math.PI * 0.15;
+  });
 }
 
-animate();
+// ---------- Only render while the hero is on screen ----------
+let visible = true;
+new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0 })
+  .observe(container);
 
-// Smooth scroll for navigation
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start',
-            });
-        }
-    });
-});
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (!visible) return;
+
+  if (model) {
+    // Gentle idle sway so the model feels alive before the cursor moves
+    const sway = reduceMotion ? 0 : Math.sin(clock.getElapsedTime() * 0.8) * 0.12;
+    model.rotation.y += (target.y + sway - model.rotation.y) * 0.05;
+    model.rotation.x += (target.x - model.rotation.x) * 0.05;
+  }
+  renderer.render(scene, camera);
+}
+animate();

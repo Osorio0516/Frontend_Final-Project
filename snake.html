@@ -1,82 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game</title>
-    <link rel="icon" type="media/x-icon" href="media/Icon.jpg" />
-    
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="theme-color" content="#081011">
+    <title>Snake · Team Portfolio</title>
+    <link rel="icon" type="image/jpeg" href="media/Icon.jpg" />
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/Snake_style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/Navbar_style.css">
+    <link rel="stylesheet" href="css/Snake_style.css">
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg fixed-top site-nav scrolled" aria-label="Main">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Home Page</a>
-            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="nav-shell w-100">
+                <a class="navbar-brand brand" href="index.html">
+                    <img src="media/Icon.jpg" alt="" class="brand-mark" />
+                    <span>Team Portfolio</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-lg-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#teamMember">Team</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                        <li class="nav-item ms-lg-2"><a class="nav-cta" href="snake.html" aria-current="page">Snake</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Game Container -->
-    <div class="container game-container text-center">
-        <h1>🐍 Snake Game</h1>
+    <main class="game-page">
+        <div class="container">
+            <header class="game-head">
+                <p class="eyebrow">Mini game</p>
+                <h1>Snake</h1>
+                <p class="game-sub">Eat the pink pellets, avoid the walls and yourself. On Hard, a purple snake starts hunting you.</p>
+            </header>
 
-        <div class="row justify-content-center mb-4">
-            <!-- Difficulty Selector -->
-            <div class="col-md-6 col-lg-4 mb-3">
-                <div class="card p-3 difficulty-card">
-                    <h5 class="text-white mb-3">Select Difficulty</h5>
-                    <div class="d-flex justify-content-center flex-wrap gap-2">
-                        <button class="btn btn-outline-light difficulty-btn active" data-difficulty="easy">Easy</button>
-                        <button class="btn btn-outline-light difficulty-btn" data-difficulty="medium">Medium</button>
-                        <button class="btn btn-outline-light difficulty-btn" data-difficulty="hard">Hard</button>
+            <div class="row g-4 justify-content-center align-items-start">
+                <!-- Controls -->
+                <aside class="col-lg-4 col-xl-3 order-lg-2">
+                    <div class="panel">
+                        <div class="stat-row">
+                            <div class="stat">
+                                <span class="stat-label">Score</span>
+                                <span class="stat-value" id="scoreValue">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Best</span>
+                                <span class="stat-value" id="bestValue">0</span>
+                            </div>
+                        </div>
+
+                        <h2 class="panel-title">Difficulty</h2>
+                        <div class="seg" role="group" aria-label="Difficulty">
+                            <button type="button" class="seg-btn difficulty-btn active" data-difficulty="easy">Easy</button>
+                            <button type="button" class="seg-btn difficulty-btn" data-difficulty="medium">Medium</button>
+                            <button type="button" class="seg-btn difficulty-btn" data-difficulty="hard">Hard</button>
+                        </div>
+
+                        <h2 class="panel-title">Controls</h2>
+                        <div class="seg" role="group" aria-label="Control method">
+                            <button type="button" id="wasdBtn" class="seg-btn active">WASD / Arrows</button>
+                            <button type="button" id="mouseBtn" class="seg-btn">Mouse</button>
+                        </div>
+                        <p class="hint">Mouse mode steers the snake toward your cursor.</p>
                     </div>
-                </div>
-            </div>
+                </aside>
 
-            <!-- Control Selector -->
-            <div class="col-md-6 col-lg-4 mb-3">
-                <div class="card p-3 control-card">
-                    <h5 class="text-white mb-3">Control Method</h5>
-                    <div class="d-flex justify-content-center gap-2">
-                        <button id="wasdBtn" class="btn btn-outline-light active">WASD</button>
-                        <button id="mouseBtn" class="btn btn-outline-light">Mouse</button>
+                <!-- Board -->
+                <div class="col-lg-8 col-xl-7 order-lg-1">
+                    <div class="board">
+                        <canvas id="myCanvas" width="800" height="600" aria-label="Snake game board"></canvas>
+
+                        <div id="gameOverModal" class="overlay show" role="dialog" aria-live="polite">
+                            <div class="overlay-card">
+                                <h2 id="overlayTitle">Ready?</h2>
+                                <p id="finalScore">Pick a difficulty, then press Start.</p>
+                                <div class="overlay-actions">
+                                    <button type="button" class="btn-teal" id="retryBtn">Start</button>
+                                    <a class="btn-ghost" href="index.html">Go to Home</a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </main>
 
-        <!-- Game Canvas -->
-        <canvas id="myCanvas" width="800" height="600"></canvas>
-    </div>
-
-    <!-- Game Over Modal -->
-    <div id="gameOverModal" class="modal">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content p-4">
-                <h2>Game Over</h2>
-                <p id="finalScore">Final Score: 0</p>
-                <div class="d-flex justify-content-center gap-3">
-                    <button class="btn btn-success" onclick="restartGame()">Try Again</button>
-                    <button class="btn btn-secondary" onclick="location.href='index.html'">Go to Home</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/Snake_main.js"></script>
-
 </body>
 </html>

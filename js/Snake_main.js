@@ -1,6 +1,11 @@
 const canvas = document.getElementById('myCanvas');
 const ctx = canvas.getContext('2d');
-const modal = document.getElementById('gameOverModal');
+const overlay = document.getElementById('gameOverModal');
+const overlayTitle = document.getElementById('overlayTitle');
+const overlayText = document.getElementById('finalScore');
+const retryBtn = document.getElementById('retryBtn');
+const scoreEl = document.getElementById('scoreValue');
+const bestEl = document.getElementById('bestValue');
 
 const gridSize = 20;
 const cols = canvas.width / gridSize;
@@ -8,9 +13,24 @@ const rows = canvas.height / gridSize;
 
 const difficultySettings = { easy: 100, medium: 75, hard: 40 };
 
+// Palette (matches the site theme)
+const COLORS = {
+    board: '#060d0e',
+    grid: 'rgba(207, 255, 226, 0.035)',
+    head: '#cfffe2',
+    body: '#39c5bb',
+    food: '#ff7aac',
+    enemy: '#a78bfa',
+};
+
 let snake, food, dx, dy, score, gameActive, canChangeDirection;
 let currentDifficulty = 'easy';
 let gameLoopInterval, currentSpeed;
+
+// ===== Best score (kept in the browser; fails silently if storage is blocked) =====
+let best = 0;
+try { best = Number(localStorage.getItem('snakeBest')) || 0; } catch (_) { /* ignore */ }
+bestEl.textContent = best;
 
 // ===== Control Mode =====
 let controlMode = 'wasd';
@@ -30,7 +50,7 @@ let enemies = [];
 let enemyMoveCooldown = 0;
 const ENEMY_DELAY = 2;
 
-// ===== Game Logic and stats =====
+// ===== Game setup =====
 function initGame() {
     snake = [{ x: 10, y: 10 }];
     food = generateFood();
@@ -42,23 +62,59 @@ function initGame() {
     enemies = [];
     enemyMoveCooldown = 0;
     currentSpeed = difficultySettings[currentDifficulty];
-    modal.classList.remove('show');
+    scoreEl.textContent = score;
+    hideOverlay();
 }
-// ===== Drawing Functions =====
-function drawSquare(x, y, color) {
+
+function showOverlay(title, text, buttonLabel) {
+    overlayTitle.textContent = title;
+    overlayText.textContent = text;
+    retryBtn.textContent = buttonLabel;
+    overlay.classList.add('show');
+    retryBtn.focus({ preventScroll: true });
+}
+function hideOverlay() { overlay.classList.remove('show'); }
+
+// ===== Drawing =====
+function drawCell(x, y, color, inset = 1.5, radius = 5) {
+    const px = x * gridSize + inset;
+    const py = y * gridSize + inset;
+    const size = gridSize - inset * 2;
     ctx.fillStyle = color;
-    ctx.fillRect(x * gridSize, y * gridSize, gridSize, gridSize);
+    ctx.beginPath();
+    ctx.roundRect(px, py, size, size, radius);
+    ctx.fill();
 }
-// ===== Main Game Loop =====
+
+function drawGrid() {
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= cols; x++) { ctx.moveTo(x * gridSize + 0.5, 0); ctx.lineTo(x * gridSize + 0.5, canvas.height); }
+    for (let y = 0; y <= rows; y++) { ctx.moveTo(0, y * gridSize + 0.5); ctx.lineTo(canvas.width, y * gridSize + 0.5); }
+    ctx.stroke();
+}
+
 function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    snake.forEach(s => drawSquare(s.x, s.y, 'lime'));
-    enemies.forEach(e => e.forEach(seg => drawSquare(seg.x, seg.y, 'purple')));
-    drawSquare(food.x, food.y, 'red');
-    ctx.fillStyle = 'white';
-    ctx.font = 'bold 20px Arial';
-    ctx.fillText(`Score: ${score}`, 10, 30);
+    ctx.fillStyle = COLORS.board;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawGrid();
+
+    // Food with a soft glow
+    ctx.save();
+    ctx.shadowColor = COLORS.food;
+    ctx.shadowBlur = 16;
+    drawCell(food.x, food.y, COLORS.food, 3, 10);
+    ctx.restore();
+
+    enemies.forEach((e) => e.forEach((seg) => drawCell(seg.x, seg.y, COLORS.enemy)));
+
+    // Body, then head on top
+    for (let i = snake.length - 1; i >= 0; i--) {
+        drawCell(snake[i].x, snake[i].y, i === 0 ? COLORS.head : COLORS.body);
+    }
 }
+
 // ===== Game Logic =====
 function update() {
     if (!gameActive) return;
@@ -69,7 +125,7 @@ function update() {
     if (
         head.x < 0 || head.x >= cols ||
         head.y < 0 || head.y >= rows ||
-        snake.some(s => s.x === head.x && s.y === head.y)
+        snake.some((s) => s.x === head.x && s.y === head.y)
     ) {
         gameOver();
         return;
@@ -79,18 +135,21 @@ function update() {
 
     if (head.x === food.x && head.y === food.y) {
         score++;
+        scoreEl.textContent = score;
         food = generateFood();
         if (currentDifficulty === 'hard' && score % 5 === 0) spawnEnemy();
-    } else snake.pop();
+    } else {
+        snake.pop();
+    }
 
     if (currentDifficulty === 'hard') updateEnemies();
 }
-// ===== Food Generation =====
+
 function generateFood() {
     let pos;
     do {
         pos = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-    } while (snake.some(s => s.x === pos.x && s.y === pos.y));
+    } while (snake.some((s) => s.x === pos.x && s.y === pos.y));
     return pos;
 }
 
@@ -110,7 +169,8 @@ function updateEnemies() {
     if (enemyMoveCooldown < ENEMY_DELAY) return;
     enemyMoveCooldown = 0;
 
-    enemies.forEach(enemy => {
+    enemies.forEach((enemy) => {
+        if (!gameActive) return;
         const h = enemy[0];
         let nx = h.x, ny = h.y;
         const p = snake[0];
@@ -124,8 +184,12 @@ function updateEnemies() {
 
 function gameOver() {
     gameActive = false;
-    document.getElementById('finalScore').textContent = `Final Score: ${score}`;
-    modal.classList.add('show');
+    if (score > best) {
+        best = score;
+        bestEl.textContent = best;
+        try { localStorage.setItem('snakeBest', String(best)); } catch (_) { /* ignore */ }
+    }
+    showOverlay('Game Over', `Final Score: ${score}`, 'Try Again');
 }
 
 function restartGame() {
@@ -141,35 +205,59 @@ function startGameLoop() {
     }, currentSpeed);
 }
 
+retryBtn.addEventListener('click', restartGame);
+
 // ===== Difficulty Buttons =====
-document.querySelectorAll('.difficulty-btn').forEach(btn => {
-    btn.onclick = e => {
-        document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('.difficulty-btn').forEach((btn) => {
+    btn.onclick = () => {
+        document.querySelectorAll('.difficulty-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         currentDifficulty = btn.dataset.difficulty;
-        initGame();
-        startGameLoop();
+        restartGame();
+        btn.blur(); // keep keyboard focus off the button so WASD / Space behave
     };
 });
 
-// ===== WASD Controls =====
-document.addEventListener('keydown', e => {
-    if (controlMode !== 'wasd' || !gameActive || !canChangeDirection) return;
+// ===== Keyboard Controls (WASD + arrow keys) =====
+const KEY_DIRS = {
+    w: [0, -1], arrowup: [0, -1],
+    s: [0, 1],  arrowdown: [0, 1],
+    a: [-1, 0], arrowleft: [-1, 0],
+    d: [1, 0],  arrowright: [1, 0],
+};
+
+document.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
-    if (k === 'w' && dy !== 1) [dx, dy] = [0, -1];
-    if (k === 's' && dy !== -1) [dx, dy] = [0, 1];
-    if (k === 'a' && dx !== 1) [dx, dy] = [-1, 0];
-    if (k === 'd' && dx !== -1) [dx, dy] = [1, 0];
+
+    // Enter / Space starts or restarts while the overlay is up
+    if (overlay.classList.contains('show')) {
+        if ((k === 'enter' || k === ' ') && !e.target.closest('a, button')) {
+            e.preventDefault();
+            restartGame();
+        }
+        return;
+    }
+
+    if (controlMode !== 'wasd' || !gameActive || !canChangeDirection) return;
+    const dir = KEY_DIRS[k];
+    if (!dir) return;
+    e.preventDefault(); // stop arrow keys from scrolling the page
+
+    const [ndx, ndy] = dir;
+    if (ndx === -dx && ndy === -dy) return; // no instant reverse
+    if (ndx === dx && ndy === dy) return;
+    [dx, dy] = [ndx, ndy];
     canChangeDirection = false;
 });
 
 // ===== Mouse Controls =====
-canvas.addEventListener('mousemove', e => {
+canvas.addEventListener('mousemove', (e) => {
     if (controlMode !== 'mouse' || !gameActive || !canChangeDirection) return;
 
+    // Scale from displayed size to canvas pixels (the canvas is responsive)
     const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+    const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const my = (e.clientY - rect.top) * (canvas.height / rect.height);
     const hx = snake[0].x * gridSize + gridSize / 2;
     const hy = snake[0].y * gridSize + gridSize / 2;
 
@@ -185,7 +273,8 @@ canvas.addEventListener('mousemove', e => {
     canChangeDirection = false;
 });
 
-// ===== Start =====
+// ===== Start: show the board and wait for the player =====
 initGame();
-startGameLoop();
+gameActive = false;
 draw();
+showOverlay('Ready?', 'Pick a difficulty, then press Start.', 'Start');
